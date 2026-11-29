@@ -56,8 +56,8 @@ export default function Login() {
   }
 
   return (
-    <main className="grid min-h-screen bg-[#08090c] lg:h-screen lg:min-h-0 lg:grid-cols-[1.05fr_.95fr]">
-      <section className="relative flex min-h-[390px] flex-col justify-center overflow-hidden border-b border-white/10 px-7 py-9 sm:px-12 lg:h-screen lg:border-b-0 lg:border-r lg:px-14 lg:py-8">
+    <main className="relative grid min-h-screen bg-[#08090c] lg:h-screen lg:min-h-0 lg:grid-cols-[1.05fr_.95fr]" style={{backgroundImage:`url(\"${demoImages[activeImage]}\")`,backgroundSize:"cover",backgroundPosition:"center"}}>
+      <section className="relative hidden min-h-[390px] flex-col justify-center overflow-hidden border-b border-white/10 px-7 py-9 sm:px-12 lg:flex lg:h-screen lg:border-b-0 lg:border-r lg:px-14 lg:py-8">
         {demoImages.map((src, index) => (
           <div key={src} aria-hidden="true" className="absolute inset-0 bg-cover bg-center transition-opacity duration-[1800ms] ease-in-out" style={{ backgroundImage: `url("${src}")`, opacity: activeImage === index ? 1 : 0 }} />
         ))}
@@ -82,8 +82,8 @@ export default function Login() {
         </div>
         <p className="absolute bottom-5 left-7 z-10 text-[9px] tracking-[.16em] text-white/55 sm:left-12 sm:bottom-7 sm:text-xs">STREAM UG · ENTERTAINMENT WITHOUT LIMITS</p>
       </section>
-      <section className="flex items-center justify-center px-6 py-8 sm:py-10 lg:h-screen lg:overflow-y-auto lg:px-10 lg:py-6">
-        <div className="w-full max-w-md">
+      <section className="relative z-10 flex items-center justify-center bg-[#08090c]/75 px-5 py-8 backdrop-blur-sm sm:px-8 lg:bg-[#08090c] lg:px-10">
+        <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#08090c]/70 p-5 shadow-2xl sm:p-7 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
           <Link href="/" className="text-sm text-white/45 transition hover:text-white">← Back to home</Link>
           <p className="mt-6 text-xs font-bold tracking-[.25em] text-[#f16b78] sm:mt-8">YOUR ACCOUNT</p>
           <h2 className="mt-2 text-3xl font-black sm:text-4xl">Log in</h2>
