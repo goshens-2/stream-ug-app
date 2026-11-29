@@ -72,7 +72,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <section className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pb-7 pt-5 sm:px-8 sm:pt-7 lg:px-10">
+      <section className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-7 pt-4 sm:px-8 sm:pt-7 lg:px-10">
         <h1 className="mb-6 max-w-4xl text-4xl font-black leading-[1.08] tracking-[-.045em] sm:mb-8 sm:text-5xl lg:text-6xl">
           Entertainment you can stream with.
         </h1>
@@ -80,7 +80,7 @@ export default function Home() {
         <section
           aria-label="Featured entertainment"
           aria-live="polite"
-          className="relative flex min-h-[330px] flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(115deg,rgba(231,53,69,.2),rgba(20,22,30,.94)_52%,rgba(42,48,67,.88))] p-6 shadow-2xl shadow-black/30 sm:min-h-[390px] sm:p-10 lg:min-h-[430px] lg:p-12"
+          className="relative flex min-h-[330px] flex-1 flex-col justify-between overflow-hidden rounded-[1.75rem] border border-white/15 bg-[linear-gradient(115deg,rgba(231,53,69,.24),rgba(20,22,30,.96)_52%,rgba(42,48,67,.92))] p-6 shadow-2xl shadow-black/40 ring-1 ring-white/[.04] shadow-2xl shadow-black/30 sm:min-h-[390px] sm:p-10 lg:min-h-[430px] lg:p-12"
         >
           <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/10 sm:h-96 sm:w-96" />
           <div className="pointer-events-none absolute -right-8 -top-12 h-56 w-56 rounded-full border border-white/10 sm:h-72 sm:w-72" />
