@@ -188,6 +188,15 @@ export default function Browse() {
     return () => observer.disconnect();
   }, [activeTrailer?.id]);
 
+  function handleVjSelection(value: string) {
+    if (value === "all" || value === "non-translated") {
+      setSelectedVj(value);
+      return;
+    }
+    const vj = vjs.find((item) => item.id === value);
+    if (vj?.slug) window.location.assign("/vj/" + encodeURIComponent(vj.slug));
+  }
+
   async function logout() {
     await createClient().auth.signOut();
     window.location.assign("/");
@@ -208,7 +217,7 @@ export default function Browse() {
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <div className="relative hidden md:block">
               <label htmlFor="vj-filter" className="sr-only">Choose a VJ</label>
-              <select id="vj-filter" value={selectedVj} onChange={(event) => { setSelectedVj(event.target.value); document.getElementById("library-results")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="max-w-[190px] rounded-full border border-white/15 bg-[#151821] px-4 py-2.5 text-xs font-semibold text-white outline-none transition hover:border-[#f04455]/70 focus:border-[#f04455]">
+              <select id="vj-filter" value={selectedVj} onChange={(event) => handleVjSelection(event.target.value)} className="max-w-[190px] rounded-full border border-white/15 bg-[#151821] px-4 py-2.5 text-xs font-semibold text-white outline-none transition hover:border-[#f04455]/70 focus:border-[#f04455]">
                 <option value="all">All VJs</option>
                 <option value="non-translated">Non-translated</option>
                 <optgroup label="Select individual VJ">{vjs.map((vj) => <option key={vj.id} value={vj.id}>{vj.name}</option>)}</optgroup>
@@ -250,7 +259,7 @@ export default function Browse() {
         </div>
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 pb-3 md:hidden">
           <label htmlFor="vj-filter-mobile" className="text-xs font-semibold text-white/60">VJ</label>
-          <select id="vj-filter-mobile" value={selectedVj} onChange={(event) => { setSelectedVj(event.target.value); document.getElementById("library-results")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="min-w-0 max-w-[180px] rounded-full border border-white/15 bg-[#151821] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-[#f04455]">
+          <select id="vj-filter-mobile" value={selectedVj} onChange={(event) => handleVjSelection(event.target.value)} className="min-w-0 max-w-[180px] rounded-full border border-white/15 bg-[#151821] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-[#f04455]">
             <option value="all">All VJs</option>
             <option value="non-translated">Non-translated</option>
             <optgroup label="Select individual VJ">{vjs.map((vj) => <option key={vj.id} value={vj.id}>{vj.name}</option>)}</optgroup>
