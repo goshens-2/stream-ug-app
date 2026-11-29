@@ -250,7 +250,7 @@ export default function Browse() {
         </div>
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 pb-3 md:hidden">
           <label htmlFor="vj-filter-mobile" className="text-xs font-semibold text-white/60">VJ</label>
-          <select id="vj-filter-mobile" value={selectedVj} onChange={(event) => setSelectedVj(event.target.value)} className="min-w-0 max-w-[180px] rounded-full border border-white/15 bg-[#151821] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-[#f04455]">
+          <select id="vj-filter-mobile" value={selectedVj} onChange={(event) => { const value = event.target.value; if (value !== "all" && value !== "non-translated") { const vj = vjs.find((item) => item.id === value); if (vj) { window.location.assign("/vj/" + encodeURIComponent(vj.slug)); return; } } setSelectedVj(value); document.getElementById("library-results")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="min-w-0 max-w-[180px] rounded-full border border-white/15 bg-[#151821] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-[#f04455]">
             <option value="all">All VJs</option>
             <option value="non-translated">Non-translated</option>
             <optgroup label="Select individual VJ">{vjs.map((vj) => <option key={vj.id} value={vj.id}>{vj.name}</option>)}</optgroup>
@@ -309,12 +309,6 @@ export default function Browse() {
           @media (prefers-reduced-motion: reduce) { .search-pulse, .category-chip-enter { animation: none; } }
         `}</style>
 
-        <div className="mb-5 md:hidden">
-          <label htmlFor="vj-filter-mobile" className="mb-2 block text-[10px] font-bold uppercase tracking-[.2em] text-white/45">Browse by VJ</label>
-          <select id="vj-filter-mobile" defaultValue="all" onChange={(event) => { const value = event.target.value; if (value !== "all" && value !== "non-translated") { const vj = vjs.find((item) => item.id === value); if (vj) window.location.assign("/vj/" + encodeURIComponent(vj.slug)); } }} className="w-full rounded-xl border border-white/15 bg-[#151821] px-4 py-3 text-sm font-semibold text-white outline-none focus:border-[#f04455]">
-            <option value="all">All VJs</option><option value="non-translated">Non-translated</option><optgroup label="Select individual VJ">{vjs.map((vj) => <option key={vj.id} value={vj.id}>{vj.name}</option>)}</optgroup>
-          </select>
-        </div>
         <div id="library-results" className="mt-8 flex items-center justify-between scroll-mt-28">
           <div><h2 className="text-xl font-bold text-white">Explore the library</h2><p className="mt-1 text-xs text-[#ff9ba4]">Showing: {selectedVj === "all" ? "All VJs" : selectedVj === "non-translated" ? "Non-translated" : vjs.find((vj) => vj.id === selectedVj)?.name || "Selected VJ"} · {selectedCategoryName}</p></div><span className="text-xs text-white/55">{filtered.length} titles</span>
         </div>
