@@ -59,6 +59,7 @@ export default function Browse() {
   const [categoriesOpenAt, setCategoriesOpenAt] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [menuRefs, setMenuRefs] = useState<HTMLDivElement | null>(null);
   const [activeTrailerIndex, setActiveTrailerIndex] = useState(0);
 
   const [trailerMuted, setTrailerMuted] = useState(true);
@@ -250,7 +251,7 @@ export default function Browse() {
               <button type="button" aria-label="Profile menu" aria-expanded={profileOpen} onClick={() => { setProfileOpen((v) => !v); setSearchOpen(false); }} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-gradient-to-br from-white/15 to-white/[.03] text-white transition hover:border-[#f04455]/70 hover:text-[#ff8b96]"><ProfileGlyph /></button>
               {profileOpen && <div className="absolute right-0 top-[calc(100%+12px)] w-56 overflow-hidden rounded-2xl border border-white/15 bg-[#151821] p-2 shadow-2xl">
                 <div className="border-b border-white/10 px-3 py-3"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-white/40">Signed in as</p><p className="mt-1 truncate text-sm font-semibold text-white">{name}</p></div>
-                <Link href="/account" className="block rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10">Account settings</Link>
+                <Link href="/account" onClick={() => setProfileOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10">Account settings</Link>\n                <Link href="/request-movie" onClick={() => setProfileOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10">Request a movie</Link>
                 <Link href="/account#delete-account" onClick={() => setProfileOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-medium text-red-300 transition hover:bg-red-400/10">Delete account</Link>
                 <button onClick={() => void logout()} className="w-full rounded-xl px-3 py-3 text-left text-sm font-semibold text-white transition hover:bg-white/10">Log out</button>
               </div>}
