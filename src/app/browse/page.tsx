@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -43,6 +44,7 @@ function BellGlyph() {
 }
 
 export default function Browse() {
+  const router = useRouter();
   const [items, setItems] = useState<Movie[]>([]);
   const [cats, setCats] = useState<Category[]>([]);
   const [vjs, setVjs] = useState<VJ[]>([]);
@@ -57,7 +59,8 @@ export default function Browse() {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [categoriesOpenAt, setCategoriesOpenAt] = useState(0);
-  const [searchOpen, setSearchOpen] = useState(false);\n  const [moreSuggestions, setMoreSuggestions] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [moreSuggestions, setMoreSuggestions] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [menuRefs, setMenuRefs] = useState<HTMLDivElement | null>(null);
   const [activeTrailerIndex, setActiveTrailerIndex] = useState(0);
@@ -191,7 +194,7 @@ export default function Browse() {
 
   function handleVjSelection(value: string) {
     if (value === "individual") {
-      window.location.assign("/vjs");
+      router.push("/vjs");
       return;
     }
     if (value === "all" || value === "non-translated") {
@@ -224,6 +227,7 @@ export default function Browse() {
               <select id="vj-filter" value={selectedVj} onChange={(event) => handleVjSelection(event.target.value)} aria-label="Filter movies by VJ" className="max-w-[150px] rounded-full border border-white/15 bg-[#151821] px-4 py-2.5 text-xs font-semibold text-white outline-none transition hover:border-[#f04455]/70 focus:border-[#f04455]">
                 <option value="all">All VJs</option>
                 <option value="non-translated">Non-translated</option>
+                <option value="individual">Select individual VJ…</option>
               </select>
               <button type="button" onClick={() => window.location.assign("/vjs")} className="rounded-full bg-[#e73545] px-4 py-2.5 text-xs font-black text-white shadow-lg shadow-red-950/30 transition hover:bg-[#f04455]">Select individual VJ</button>
             </div>
@@ -239,7 +243,8 @@ export default function Browse() {
               <button type="button" aria-label="Profile menu" aria-expanded={profileOpen} onClick={() => { setProfileOpen((v) => !v); setSearchOpen(false); }} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-gradient-to-br from-white/15 to-white/[.03] text-white transition hover:border-[#f04455]/70 hover:text-[#ff8b96]"><ProfileGlyph /></button>
               {profileOpen && <div className="absolute right-0 top-[calc(100%+12px)] w-56 overflow-hidden rounded-2xl border border-white/15 bg-[#151821] p-2 shadow-2xl">
                 <div className="border-b border-white/10 px-3 py-3"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-white/40">Signed in as</p><p className="mt-1 truncate text-sm font-semibold text-white">{name}</p></div>
-                <Link href="/account" onClick={() => setProfileOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10">Account settings</Link>\n                <Link href="/request-movie" onClick={() => setProfileOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10">Request a movie</Link>
+                <Link href="/account" onClick={() => setProfileOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10">Account settings</Link>
+                <Link href="/request-movie" onClick={() => setProfileOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10">Request a movie</Link>
                 <Link href="/account#delete-account" onClick={() => setProfileOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-medium text-red-300 transition hover:bg-red-400/10">Delete account</Link>
                 <button onClick={() => void logout()} className="w-full rounded-xl px-3 py-3 text-left text-sm font-semibold text-white transition hover:bg-white/10">Log out</button>
               </div>}
@@ -251,6 +256,7 @@ export default function Browse() {
           <select id="vj-filter-mobile" value={selectedVj} onChange={(event) => handleVjSelection(event.target.value)} className="min-w-0 max-w-[135px] rounded-full border border-white/15 bg-[#151821] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-[#f04455]">
             <option value="all">All VJs</option>
             <option value="non-translated">Non-translated</option>
+            <option value="individual">Select individual VJ…</option>
           </select>
           <button type="button" onClick={() => window.location.assign("/vjs")} className="rounded-full bg-[#e73545] px-4 py-2.5 text-xs font-black text-white shadow-lg shadow-red-950/30 transition hover:bg-[#f04455]">Select individual VJ</button>
         </div>
