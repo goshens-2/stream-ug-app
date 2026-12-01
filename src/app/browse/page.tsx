@@ -190,6 +190,10 @@ export default function Browse() {
   }, [activeTrailer?.id]);
 
   function handleVjSelection(value: string) {
+    if (value === "individual") {
+      window.location.assign("/vjs");
+      return;
+    }
     if (value === "all" || value === "non-translated") {
       setSelectedVj(value);
       return;
@@ -221,7 +225,7 @@ export default function Browse() {
               <select id="vj-filter" value={selectedVj} onChange={(event) => handleVjSelection(event.target.value)} className="max-w-[190px] rounded-full border border-white/15 bg-[#151821] px-4 py-2.5 text-xs font-semibold text-white outline-none transition hover:border-[#f04455]/70 focus:border-[#f04455]">
                 <option value="all">All VJs</option>
                 <option value="non-translated">Non-translated</option>
-                <optgroup label="Select individual VJ">{vjs.map((vj) => <option key={vj.id} value={vj.id}>{vj.name}</option>)}</optgroup>
+                <option value="individual">Select individual VJ…</option>
               </select>
             </div>
             <div className="relative">
