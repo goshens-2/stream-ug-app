@@ -105,39 +105,39 @@ export default function VJDirectoryPage() {
         {loading ? <p className="mt-8 animate-pulse text-sm text-white/40">Loading VJ profiles…</p> :
           error ? <p role="alert" className="mt-7 rounded-xl border border-red-400/20 p-4 text-sm text-red-200">{error}</p> :
           !filtered.length ? <div className="mt-7 rounded-xl border border-dashed border-white/15 p-8 text-center text-sm text-white/45">{search ? "No VJs or movies matched your search." : "No VJ profiles have been added yet."}</div> :
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((vj) => (
-              <article key={vj.id} className="min-w-0 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#171a23] to-[#101117] shadow-md">
-                <div className="flex items-start gap-3 p-3">
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:h-16 sm:w-16">
+              <article key={vj.id} className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#171a23] to-[#101117] shadow-lg">
+                <div className="flex items-start gap-4 p-4 sm:p-5">
+                  <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:h-24 sm:w-24">
                     {vj.avatar_url ? <img src={vj.avatar_url} alt={vj.name} className="h-full w-full object-cover" /> :
                       <div className="grid h-full place-items-center text-xl font-black text-white/70">{vj.name.charAt(0).toUpperCase()}</div>}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] font-black uppercase tracking-[.18em] text-[#ff8791]">STREAM UG VJ</p>
-                    <h2 className="mt-1 truncate text-base font-black sm:text-lg">{vj.name}</h2>
-                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/55">{vj.bio || "Movies translated and presented by " + vj.name + "."}</p>
+                    <p className="text-[10px] font-black uppercase tracking-[.18em] text-[#ff8791]">STREAM UG VJ</p>
+                    <h2 className="mt-1 break-words text-lg font-black sm:text-xl">{vj.name}</h2>
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-white/60">{vj.bio || "Movies translated and presented by " + vj.name + "."}</p>
                   </div>
                 </div>
-                <div className="px-3 pb-2">
-                  <div className="flex flex-wrap gap-1.5">
-                    {(categories[vj.id] || []).slice(0, 3).map((name) => <span key={name} className="max-w-full truncate rounded-full border border-white/10 bg-white/5 px-2 py-1 text-[9px] font-semibold text-white/65">{name}</span>)}
+                <div className="px-4 pb-3 sm:px-5">
+                  <div className="flex flex-wrap gap-2">
+                    {(categories[vj.id] || []).slice(0, 3).map((name) => <span key={name} className="max-w-full truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-white/70">{name}</span>)}
                     {!categories[vj.id]?.length && <span className="text-[10px] text-white/35">Categories coming soon</span>}
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-1.5 px-3 pb-3">
+                <div className="grid grid-cols-3 gap-2 px-4 pb-4 sm:gap-3 sm:px-5">
                   {(samples[vj.id] || []).map((movie) => (
-                    <Link key={movie.id} href={"/content/" + movie.id} className="group min-w-0 overflow-hidden rounded-lg border border-white/10 bg-black/20">
+                    <Link key={movie.id} href={"/content/" + movie.id} className="group min-w-0 overflow-hidden rounded-xl border border-white/10 bg-black/20">
                       <div className="aspect-[2/3] overflow-hidden bg-white/5">
                         {movie.poster_url ? <img src={movie.poster_url} alt={movie.title} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" /> : <div className="grid h-full place-items-center p-2 text-center text-[9px] font-bold text-white/60">{movie.title}</div>}
                       </div>
-                      <p className="truncate px-1.5 py-1 text-[9px] font-semibold text-white/70">{movie.title}</p>
+                      <p className="line-clamp-2 min-h-10 px-2 py-2 text-xs font-semibold leading-4 text-white/75">{movie.title}</p>
                     </Link>
                   ))}
                   {!samples[vj.id]?.length && <div className="col-span-3 rounded-lg border border-dashed border-white/10 px-2 py-3 text-center text-[10px] text-white/35">Movie samples appear when titles are assigned.</div>}
                 </div>
-                <div className="border-t border-white/10 p-3">
-                  <Link href={"/vj/" + encodeURIComponent(vj.slug)} className="block w-full rounded-lg bg-[#e73545] px-3 py-2.5 text-center text-xs font-black text-white transition hover:bg-[#f04455]">Browse all movies by this VJ ↗</Link>
+                <div className="border-t border-white/10 p-4 sm:p-5">
+                  <Link href={"/vj/" + encodeURIComponent(vj.slug)} className="block w-full rounded-xl bg-[#e73545] px-4 py-3 text-center text-sm font-black text-white transition hover:bg-[#f04455]">Browse all movies by this VJ ↗</Link>
                 </div>
               </article>
             ))}
