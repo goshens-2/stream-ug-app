@@ -287,6 +287,20 @@ export default function Browse() {
               <h1 className="mt-3 text-3xl font-black tracking-tight text-white drop-shadow-lg sm:text-5xl">{activeTrailer?.title || "Discover your next movie"}</h1>
               <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-white/80 sm:text-sm">{activeTrailer?.description}</p>
               <p className="mt-3 text-[9px] font-semibold uppercase tracking-[.16em] text-white/55">{activeTrailer?.attribution || "STREAM UG"} · Preview plays automatically</p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onClick={() => { if (trailerVideoRef.current) { trailerVideoRef.current.currentTime = 0; trailerVideoRef.current.muted = false; void trailerVideoRef.current.play().catch(() => setTrailerNeedsTap(true)); } setTrailerMuted(false); setTrailerNeedsTap(false); }} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#e73545] px-6 py-3 text-xs font-black text-white shadow-lg shadow-red-950/40 transition hover:bg-[#f04455]">
+                  <span aria-hidden="true">▶</span> Play trailer
+                </button>
+                {activeTrailer?.is_demo ? (
+                  <a href={activeTrailer.trailer_url || "#"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/45 bg-black/45 px-6 py-3 text-xs font-black text-white backdrop-blur-md transition hover:border-white hover:bg-white/15">
+                    Watch full movie
+                  </a>
+                ) : (
+                  <Link href={activeTrailer?.id ? "/content/" + activeTrailer.id : "/browse"} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/45 bg-black/45 px-6 py-3 text-xs font-black text-white backdrop-blur-md transition hover:border-white hover:bg-white/15">
+                    Watch full movie
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
           <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
@@ -320,7 +334,6 @@ export default function Browse() {
         <div id="library-results" className="mt-8 flex items-center justify-between scroll-mt-28">
           <div><h2 className="text-xl font-bold text-white">Explore the library</h2><p className="mt-1 text-xs text-[#ff9ba4]">Showing: {selectedVj === "all" ? "All VJs" : selectedVj === "non-translated" ? "Non-translated" : vjs.find((vj) => vj.id === selectedVj)?.name || "Selected VJ"} · {selectedCategoryName}</p></div><span className="text-xs text-white/55">{filtered.length} titles</span>
         </div>
-        <p className="mt-2 text-xs text-white/45">Sample titles are for testing only and are not saved to your account.</p>
         <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {loading ? Array.from({ length: 10 }, (_, i) => <div key={i} className="aspect-[2/3] animate-pulse rounded-2xl bg-white/5" />) : filtered.map((x) => {
             const categoryLabel = cats.find((category) => category.id === x.category_id)?.name
