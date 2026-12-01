@@ -98,7 +98,7 @@ export default function Home() {
           </div>
 
           <div className="relative mt-10 flex items-center justify-between gap-4">
-            <p className="text-xl font-extrabold tracking-[.025em] text-white sm:text-2xl lg:text-3xl">Engineered by <span className="font-black text-blue-400">Vision</span></p>
+            <div className="flex flex-col"><p className="text-xl font-extrabold tracking-[.025em] text-white sm:text-2xl lg:text-3xl">Engineered by <span className="font-black text-blue-400">Vision</span></p><a href="https://visiongrow.vercel.app" target="_blank" rel="noopener noreferrer" className="mt-1 text-xs text-blue-300 underline underline-offset-4 hover:text-blue-200">visiongrow.vercel.app</a></div>
             <div className="flex items-center gap-2" aria-label="Choose featured slide">
               {slides.map((item, index) => (
                 <button
