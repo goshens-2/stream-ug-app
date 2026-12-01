@@ -224,12 +224,14 @@ export default function Browse() {
           </nav>
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <div className="hidden items-center gap-2 md:flex">
-              <select id="vj-filter" value={selectedVj} onChange={(event) => handleVjSelection(event.target.value)} aria-label="Filter movies by VJ" className="max-w-[150px] rounded-full border border-white/15 bg-[#151821] px-4 py-2.5 text-xs font-semibold text-white outline-none transition hover:border-[#f04455]/70 focus:border-[#f04455]">
-                <option value="all">All VJs</option>
-                <option value="non-translated">Non-translated</option>
-                <option value="individual">Select individual VJ…</option>
-              </select>
-              <Link href="/vjs" className="rounded-full bg-[#e73545] px-4 py-2.5 text-xs font-black text-white shadow-lg shadow-red-950/30 transition hover:bg-[#f04455]">Select individual VJ</Link>
+              <div className="relative">
+                <select id="vj-filter" value={selectedVj} onChange={(event) => handleVjSelection(event.target.value)} aria-label="Filter movies by VJ" className="w-[190px] appearance-none rounded-full border border-[#f04455]/35 bg-[#151821] py-2.5 pl-4 pr-10 text-xs font-bold text-white shadow-[0_6px_22px_rgba(0,0,0,.25)] outline-none transition hover:border-[#f04455] hover:bg-[#1b202b] focus:border-[#f04455] focus:ring-2 focus:ring-[#f04455]/20">
+                  <option value="all" className="bg-[#151821] text-white">All VJs</option>
+                  <option value="non-translated" className="bg-[#151821] text-white">Non-translated</option>
+                  <option value="individual" className="bg-[#151821] font-bold text-[#ff8791]">Select individual VJ…</option>
+                </select>
+                <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#ff8791]">⌄</span>
+              </div>
             </div>
             <div className="relative">
               {searchOpen && <div className="md:hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"><div className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#151821] p-4 shadow-2xl" onClick={(event) => event.stopPropagation()}><div className="flex items-center gap-3"><button type="button" aria-label="Close search" onClick={() => setSearchOpen(false)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 text-white/80 hover:bg-white/10"><span className="text-xl">←</span></button><div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-white/15 bg-black/35 px-3 py-3 focus-within:border-[#f04455]"><SearchGlyph/><input autoFocus value={q} onChange={(e)=>setQ(e.target.value)} onKeyDown={(e)=>{if(e.key==="Escape")setSearchOpen(false);if(e.key==="Enter"){setSearchOpen(false);document.getElementById("library-results")?.scrollIntoView({behavior:"smooth",block:"start"});}}} placeholder="Search movies, shows…" className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/40"/>{q&&<button type="button" onClick={()=>setQ("")} className="text-xs text-white/55">Clear</button>}</div></div><p className="px-1 pb-2 pt-4 text-[10px] font-bold uppercase tracking-[.2em] text-white/45">{q.trim()?"Search suggestions":"Popular titles"}</p>{suggestions.length?suggestions.slice(0,moreSuggestions? suggestions.length:5).map(movie=><button key={movie.id} type="button" onClick={()=>{setQ(movie.title);setSearchOpen(false);window.setTimeout(()=>document.getElementById("library-results")?.scrollIntoView({behavior:"smooth",block:"start"}),80);}} className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-white/10"><span className="h-11 w-8 shrink-0 overflow-hidden rounded-md bg-white/10">{movie.poster_url&&<img src={movie.poster_url} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover"/>}</span><span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{movie.title}</span><span className="text-xs text-white/35">View</span></button>):<p className="px-2 py-3 text-sm text-white/45">No matching titles. Try another search.</p>}{suggestions.length>5&&<button type="button" onClick={()=>setMoreSuggestions(v=>!v)} className="mt-2 w-full rounded-xl border border-white/10 px-3 py-3 text-xs font-bold text-[#ff8791] hover:bg-white/5">{moreSuggestions?"Show fewer suggestions":"More suggestions"}</button>}</div></div>}
@@ -252,13 +254,15 @@ export default function Browse() {
           </div>
         </div>
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 pb-3 md:hidden">
-          <label htmlFor="vj-filter-mobile" className="text-xs font-semibold text-white/60">VJ</label>
-          <select id="vj-filter-mobile" value={selectedVj} onChange={(event) => handleVjSelection(event.target.value)} className="min-w-0 max-w-[135px] rounded-full border border-white/15 bg-[#151821] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-[#f04455]">
-            <option value="all">All VJs</option>
-            <option value="non-translated">Non-translated</option>
-            <option value="individual">Select individual VJ…</option>
-          </select>
-          <Link href="/vjs" className="rounded-full bg-[#e73545] px-4 py-2.5 text-xs font-black text-white shadow-lg shadow-red-950/30 transition hover:bg-[#f04455]">Select individual VJ</Link>
+          <label htmlFor="vj-filter-mobile" className="text-[10px] font-black uppercase tracking-[.18em] text-[#ff8791]">VJ</label>
+          <div className="relative min-w-0 flex-1">
+            <select id="vj-filter-mobile" value={selectedVj} onChange={(event) => handleVjSelection(event.target.value)} aria-label="Filter movies by VJ" className="w-full appearance-none rounded-full border border-[#f04455]/35 bg-[#151821] py-2.5 pl-4 pr-10 text-xs font-bold text-white shadow-[0_6px_22px_rgba(0,0,0,.25)] outline-none transition hover:border-[#f04455] focus:border-[#f04455] focus:ring-2 focus:ring-[#f04455]/20">
+              <option value="all" className="bg-[#151821] text-white">All VJs</option>
+              <option value="non-translated" className="bg-[#151821] text-white">Non-translated</option>
+              <option value="individual" className="bg-[#151821] font-bold text-[#ff8791]">Select individual VJ…</option>
+            </select>
+            <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#ff8791]">⌄</span>
+          </div>
         </div>
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-5 pb-3 lg:hidden">
           <Link href="/trailers" className="text-xs font-semibold text-white/75">Trailers</Link>
